@@ -297,6 +297,7 @@ class FieldImage_Preview_Settings extends Field
             $parent_section = $this->get('parent_section');
 
             foreach ($aHandles as $handle) {
+                $handle = trim($handle);
                 $where = "AND t1.`element_name` = '$handle'";
                 $field = FieldManager::fetch(null, $parent_section, 'ASC', 'sortorder', null, null, $where);
                 $fieldId = array_keys($field);
@@ -496,7 +497,7 @@ class FieldImage_Preview_Settings extends Field
                 `entry_id` int(11) unsigned NOT NULL,
                 PRIMARY KEY  (`id`),
                 KEY `entry_id` (`entry_id`)
-            ) TYPE=MyISAM DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;"
+            ) TYPE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;"
         );
     }
 
@@ -524,7 +525,7 @@ class FieldImage_Preview_Settings extends Field
                 `entry-absolute`    enum('yes','no') NOT NULL DEFAULT 'no',
                 PRIMARY KEY (`id`),
                 KEY `field_id` (`field_id`)
-            )  ENGINE=MyISAM DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
+            )  ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
         ");
     }
 
@@ -541,4 +542,13 @@ class FieldImage_Preview_Settings extends Field
             DROP TABLE IF EXISTS `$tbl`
         ");
     }
+
+    public function getExampleFormMarkup()
+    {
+        // No frontend form markup for this field (by tiloschroeder)
+        $label = '';
+
+        return $label;
+    }
+
 }
